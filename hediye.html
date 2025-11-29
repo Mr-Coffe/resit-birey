@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karanlık Kronoloji: 18. Yaş Anısına</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+        
+        body {
+            background-color: #000000; /* Mat Siyah Arka Plan */
+            color: #EEEEEE; /* Beyaz Tonlu Yazı */
+            font-family: 'Cinzel', serif; /* Gotik Estetiğe Uygun Font */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 90%;
+            padding: 30px 20px;
+            border: 1px solid #333333; /* Hafif Siyah Çerçeve */
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); /* Hafif Beyaz Parlama Etkisi */
+            background-color: rgba(17, 17, 17, 0.7); /* Şeffaf Koyu İç Alan */
+        }
+
+        .header {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+        }
+
+        #current-time {
+            font-size: 3.5em; /* Büyük ve Gotik Saat */
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            color: #FFFFFF; /* Saat için Daha Parlak Beyaz */
+        }
+
+        .counter-section {
+            margin: 20px 0;
+            border-top: 1px dashed #333333;
+            padding-top: 20px;
+        }
+
+        .counter-section p {
+            font-size: 1em;
+            margin: 10px 0;
+        }
+
+        .counter-value {
+            font-size: 1.8em;
+            color: #FF0000; /* Vurgu için Koyu Kırmızı (Gotik Romantizm) */
+            font-weight: 700;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: #888888;
+        }
+
+        /* Mobil Cihazlar İçin Ayarlama */
+        @media (max-width: 600px) {
+            #current-time {
+                font-size: 2.5em;
+            }
+            .counter-value {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            18. Yaşın Karanlık Gözcüsü
+        </div>
+        
+        <div id="current-time">00:00:00</div>
+
+        <div class="counter-section">
+            <p>🖤 Sevgili Olma Gecemizden Bugüne Geçen Süre (14 Kasım 2025):</p>
+            <div id="sevgili-counter" class="counter-value">...hesaplanıyor...</div>
+        </div>
+
+        <div class="counter-section">
+            <p>🕯️ Ruhlarımızın İlk Tanıştığı Günden Bugüne Geçen Süre (27 Mayıs 2025):</p>
+            <div id="tanisma-counter" class="counter-value">...hesaplanıyor...</div>
+        </div>
+        
+        <div class="footer-note">
+            "Sonsuzluk, bizim için sadece bir başlangıç."
+        </div>
+    </div>
+
+    <script>
+        // TARİHLER GÜNCELLENDİ: 27 Mayıs 2025 ve 14 Kasım 2025
+        const tanismaTarihiStr = '2025-05-27T00:00:00'; 
+        const sevgiliTarihiStr = '2025-11-14T00:00:00'; 
+
+        const tanismaTarihi = new Date(tanismaTarihiStr);
+        const sevgiliTarihi = new Date(sevgiliTarihiStr);
+
+        function updateAll() {
+            const now = new Date();
+
+            // 1. Saat Güncelleme
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const timeString = now.toLocaleTimeString('tr-TR', timeOptions);
+            document.getElementById('current-time').innerText = timeString;
+
+            // 2. Sayaç Güncelleme (Geçen Süreyi Hesaplama)
+            function calculateDuration(startDate) {
+                const diffMs = now - startDate;
+                if (diffMs < 0) {
+                    // Eğer tarih henüz gelmediyse (ki bu tarihlerde gelmiş olması beklenir)
+                    return "Bu anın gelmesini bekliyoruz...";
+                }
+
+                const msInDay = 1000 * 60 * 60 * 24;
+                const msInHour = 1000 * 60 * 60;
+                const msInMinute = 1000 * 60;
+
+                const days = Math.floor(diffMs / msInDay);
+                const hours = Math.floor((diffMs % msInDay) / msInHour);
+                const minutes = Math.floor((diffMs % msInHour) / msInMinute);
+                const seconds = Math.floor((diffMs % msInMinute) / 1000);
+
+                return `${days} Gün, ${hours} Saat, ${minutes} Dakika, ${seconds} Saniye`;
+            }
+
+            document.getElementById('sevgili-counter').innerText = calculateDuration(sevgiliTarihi);
+            document.getElementById('tanisma-counter').innerText = calculateDuration(tanismaTarihi);
+        }
+
+        // Sayfayı her saniye güncelle
+        setInterval(updateAll, 1000);
+        updateAll(); // Başlangıçta hemen çalıştır
+    </script>
+
+</body>
+</html>
